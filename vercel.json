@@ -23,6 +23,81 @@
                     ],
     "rewrites":  [
                      {
+                         "source":  "/api/:path*",
+                         "has":  [
+                                     {
+                                         "type":  "header",
+                                         "key":  "referer",
+                                         "value":  "https?://[^/]+/test_pdyhrc(?:[/?].*)?$"
+                                     }
+                                 ],
+                         "destination":  "https://pdyhrc.vercel.app/api/:path*"
+                     },
+                     {
+                         "source":  "/leadership/:path*",
+                         "has":  [
+                                     {
+                                         "type":  "header",
+                                         "key":  "referer",
+                                         "value":  "https?://[^/]+/test_pdyhrc(?:[/?].*)?$"
+                                     }
+                                 ],
+                         "destination":  "https://pdyhrc.vercel.app/leadership/:path*"
+                     },
+                     {
+                         "source":  "/past-office-bearers/:path*",
+                         "has":  [
+                                     {
+                                         "type":  "header",
+                                         "key":  "referer",
+                                         "value":  "https?://[^/]+/test_pdyhrc(?:[/?].*)?$"
+                                     }
+                                 ],
+                         "destination":  "https://pdyhrc.vercel.app/past-office-bearers/:path*"
+                     },
+                     {
+                         "source":  "/uploads/:path*",
+                         "has":  [
+                                     {
+                                         "type":  "header",
+                                         "key":  "referer",
+                                         "value":  "https?://[^/]+/test_pdyhrc(?:[/?].*)?$"
+                                     }
+                                 ],
+                         "destination":  "https://pdyhrc.vercel.app/uploads/:path*"
+                     },
+                     {
+                         "source":  "/media/:path*",
+                         "has":  [
+                                     {
+                                         "type":  "header",
+                                         "key":  "referer",
+                                         "value":  "https?://[^/]+/test_pdyhrc(?:[/?].*)?$"
+                                     }
+                                 ],
+                         "destination":  "https://pdyhrc.vercel.app/media/:path*"
+                     },
+                     {
+                         "source":  "/test_pdyhrc/api/:path*",
+                         "destination":  "https://pdyhrc.vercel.app/api/:path*"
+                     },
+                     {
+                         "source":  "/test_pdyhrc/leadership/:path*",
+                         "destination":  "https://pdyhrc.vercel.app/leadership/:path*"
+                     },
+                     {
+                         "source":  "/test_pdyhrc/past-office-bearers/:path*",
+                         "destination":  "https://pdyhrc.vercel.app/past-office-bearers/:path*"
+                     },
+                     {
+                         "source":  "/test_pdyhrc/uploads/:path*",
+                         "destination":  "https://pdyhrc.vercel.app/uploads/:path*"
+                     },
+                     {
+                         "source":  "/test_pdyhrc/media/:path*",
+                         "destination":  "https://pdyhrc.vercel.app/media/:path*"
+                     },
+                     {
                          "source":  "/assets/:path*",
                          "has":  [
                                      {
