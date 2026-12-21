@@ -8,19 +8,21 @@ import { Link } from "react-router-dom";
 import QuotationIdSelect from "./QuotationIdSelect";
 import toast from "react-hot-toast";
 
-export default function InvoiceCertificate({ docType = "invoice" }) {
+export default function InvoiceCertificate({ docType = "invoice", enableListDownload = false }) {
   const quotationRef = useRef(null);
   const autoDownloadStarted = useRef(false);
+  const pdfGenerating = useRef(false);
+  const pendingListDownload = useRef(null);
 
   // ================================
-  // QUOTATION LABELS ONLY
+  // Keep the two document types separate in both record selection and labels.
   // ================================
-  const isQuotation = true;
-  const pageTitle = "QUOTATION";
-  const docLabel = "Quotation";
-  const toLabel = "Quotation To";
-  const docIdLabel = "Quotation #";
-  const editPath = "/admin/quotationEdit";
+  const isQuotation = docType === "quotation";
+  const pageTitle = isQuotation ? "QUOTATION" : "INVOICE";
+  const docLabel = isQuotation ? "Quotation" : "Invoice";
+  const toLabel = isQuotation ? "Quotation To" : "Invoice To";
+  const docIdLabel = isQuotation ? "Quotation #" : "Invoice #";
+  const editPath = isQuotation ? "/admin/quotationEdit" : "/admin/invoiceEdit";
 
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -30,7 +32,7 @@ export default function InvoiceCertificate({ docType = "invoice" }) {
     declarationText:
       "Product Quality: Tested by QMS, EMS, OHSAS. No Sales Involved. Payments will be received only in company name through Cheque. Goods once sold cannot be taken back in any circumstances.",
     bankName: "HDFC BANK, VENKATESHWARA NAGAR, PONDICHERRY",
-    accountNo: "50100297512837",
+    accountNo: "50200114683841",
     branchIfsc: "HDFC0001278",
     AccountName: "VIDHYAVATHI",
   });
@@ -43,19 +45,19 @@ export default function InvoiceCertificate({ docType = "invoice" }) {
         const scoped = (data || []).filter((inv) =>
           isQuotation
             ? /^QT-/i.test(inv?.invoiceId || "")
-            : !/^QT-/i.test(inv?.invoiceId || "")
+            : /^INV-/i.test(inv?.invoiceId || "")
         );
 
         setItems(scoped);
 
         if (scoped?.length) {
           const requestedId = new URLSearchParams(window.location.search).get("downloadId");
-          const requestedQuotation = requestedId
-            ? scoped.find((quotation) => quotation._id === requestedId)
+          const requestedDocument = requestedId
+            ? scoped.find((document) => document._id === requestedId)
             : null;
-          setInvoiceIdFilter(requestedQuotation?.invoiceId || scoped[0].invoiceId);
-          if (requestedId && !requestedQuotation) {
-            toast.error("That quotation could not be found.");
+          setInvoiceIdFilter(requestedDocument?.invoiceId || scoped[0].invoiceId);
+          if (requestedId && !requestedDocument) {
+            toast.error(`That ${docLabel.toLowerCase()} could not be found.`);
           }
         }
       } catch (error) {
@@ -206,9 +208,20 @@ export default function InvoiceCertificate({ docType = "invoice" }) {
     return words + " Only";
   }
 
-  const handleDownload = async () => {
-    if (!quotationRef.current) return;
+  const handleDownload = async (onComplete) => {
+    if (!quotationRef.current || pdfGenerating.current) {
+      onComplete?.();
+      return;
+    }
 
+    const documentNumber = tableItems[0]?.invoiceId;
+    if (!documentNumber || !tableItems.length) {
+      toast.error(`${docLabel} has no downloadable details.`);
+      onComplete?.();
+      return;
+    }
+
+    pdfGenerating.current = true;
     let clone;
     try {
       clone = quotationRef.current.cloneNode(true);
@@ -269,14 +282,14 @@ export default function InvoiceCertificate({ docType = "invoice" }) {
         imgHeight * ratio
       );
 
-      const quotationNumber = tableItems[0]?.invoiceId;
-      if (!quotationNumber || !tableItems.length) throw new Error("Quotation has no downloadable details.");
-      pdf.save(`TechnovaHub-${docLabel}-${quotationNumber}.pdf`);
+      pdf.save(isQuotation ? `TechnovaHub-${docLabel}-${documentNumber}.pdf` : `${documentNumber}.pdf`);
     } catch (error) {
       console.error("Error generating PDF:", error);
-      toast.error("Could not generate the quotation PDF. Please try again.");
+      toast.error(`Could not generate the ${docLabel.toLowerCase()} PDF. Please try again.`);
     } finally {
       if (clone?.parentNode) clone.parentNode.removeChild(clone);
+      pdfGenerating.current = false;
+      onComplete?.();
     }
   };
 
@@ -286,6 +299,55 @@ export default function InvoiceCertificate({ docType = "invoice" }) {
     autoDownloadStarted.current = true;
     handleDownload();
   }, [loading, selectedInvoice]);
+
+  useEffect(() => {
+    if (!enableListDownload || isQuotation) return undefined;
+    const handleListDownload = (event) => {
+      const request = event.detail;
+      if (!request?.invoiceId) return;
+      if (pdfGenerating.current || pendingListDownload.current) {
+        request.onComplete?.();
+        return;
+      }
+      if (selectedInvoice?._id === request.invoiceId) {
+        handleDownload(request.onComplete);
+        return;
+      }
+      pendingListDownload.current = request;
+      if (!loading) {
+        const invoice = items.find((item) => item._id === request.invoiceId && /^INV-/i.test(item.invoiceId || ""));
+        if (invoice) {
+          setInvoiceIdFilter(invoice.invoiceId);
+        } else {
+          pendingListDownload.current = null;
+          toast.error("That invoice could not be found.");
+          request.onComplete?.();
+        }
+      }
+    };
+    window.addEventListener("technovahub:download-invoice", handleListDownload);
+    return () => window.removeEventListener("technovahub:download-invoice", handleListDownload);
+  }, [enableListDownload, isQuotation, items, loading, selectedInvoice]);
+
+  useEffect(() => {
+    if (!enableListDownload || loading || !pendingListDownload.current) return;
+    const request = pendingListDownload.current;
+    const invoice = items.find((item) => item._id === request.invoiceId && /^INV-/i.test(item.invoiceId || ""));
+    if (invoice) {
+      setInvoiceIdFilter(invoice.invoiceId);
+    } else {
+      pendingListDownload.current = null;
+      toast.error("That invoice could not be found.");
+      request.onComplete?.();
+    }
+  }, [enableListDownload, items, loading]);
+
+  useEffect(() => {
+    const request = pendingListDownload.current;
+    if (!enableListDownload || loading || !request || selectedInvoice?._id !== request.invoiceId) return;
+    pendingListDownload.current = null;
+    handleDownload(request.onComplete);
+  }, [enableListDownload, loading, selectedInvoice]);
 
   const handlePrint = () => {
     if (!quotationRef.current) return;
@@ -440,9 +502,10 @@ export default function InvoiceCertificate({ docType = "invoice" }) {
             ids={invoiceIdOptions}
             value={invoiceIdFilter}
             onChange={setInvoiceIdFilter}
+            documentLabel={docLabel}
             includeAllOption={false}
-            emptyMessage="No quotation found"
-            ariaLabel="Select Quotation ID"
+            emptyMessage={`No ${docLabel.toLowerCase()} found`}
+            ariaLabel={`Select ${docLabel} ID`}
             inputClassName="border border-[#3b82f6] outline-none p-2 pr-7 rounded w-full text-sm md:text-base"
           />
         </div>
