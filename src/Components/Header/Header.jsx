@@ -20,6 +20,8 @@ const navItems = [
       { name: "Nexion", path: "/product/nexion" },
       { name: "Trackpulse", path: "/product/trackpulse" },
       { name: "Techno Biz Connect", path: "/product/techno_biz_connect" },
+      { name: "GMBot AI", path: "https://gmbot-murex.vercel.app/" },
+      { name: "TechNovaLens", path: "https://technovalens-landingpage.vercel.app/" },
     ],
   },
 
@@ -140,8 +142,6 @@ const Navbar = () => {
                           <a
                             key={sub.name}
                             href={sub.path}
-                            target="_blank"
-                            rel="noopener noreferrer"
                             onClick={() => setOpenDropdown(null)}
                             className={`block px-4 py-3 text-sm font-medium text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition
                             ${index === 0 ? "rounded-t-xl" : ""}
@@ -212,8 +212,6 @@ const Navbar = () => {
                       <a
                         key={sub.name}
                         href={sub.path}
-                        target="_blank"
-                        rel="noopener noreferrer"
                         onClick={toggleMenu}
                         className="block w-full text-center py-2 text-base font-medium transition rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-50"
                       >
