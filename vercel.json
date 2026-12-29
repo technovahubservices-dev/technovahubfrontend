@@ -41,6 +41,17 @@
                                      {
                                          "type":  "header",
                                          "key":  "referer",
+                                         "value":  "https?://[^/]+/hrnova(?:[/?].*)?$"
+                                     }
+                                 ],
+                         "destination":  "https://hrms-nine-ecru.vercel.app/api/:path*"
+                     },
+                     {
+                         "source":  "/api/:path*",
+                         "has":  [
+                                     {
+                                         "type":  "header",
+                                         "key":  "referer",
                                          "value":  "https?://[^/]+/test_pdyhrc(?:[/?].*)?$"
                                      }
                                  ],
