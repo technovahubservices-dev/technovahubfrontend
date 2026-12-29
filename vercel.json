@@ -1,5 +1,14 @@
+
 {
     "redirects":  [
+        {
+  "source": "/hrnova",
+  "destination": "https://hrms-nine-ecru.vercel.app/"
+},
+{
+  "source": "/hrnova/:path*",
+  "destination": "https://hrms-nine-ecru.vercel.app/:path*"
+},
                       {
                           "source":  "/test_certificate",
                           "destination":  "/test_certificates",
@@ -467,5 +476,6 @@
                          "source":  "/(.*)",
                          "destination":  "/"
                      }
+                     
                  ]
 }
