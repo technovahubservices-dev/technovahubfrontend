@@ -1,14 +1,6 @@
 
 {
     "redirects":  [
-        {
-  "source": "/hrnova",
-  "destination": "https://hrms-nine-ecru.vercel.app/"
-},
-{
-  "source": "/hrnova/:path*",
-  "destination": "https://hrms-nine-ecru.vercel.app/:path*"
-},
                       {
                           "source":  "/test_certificate",
                           "destination":  "/test_certificates",
@@ -31,6 +23,18 @@
                       }
                     ],
     "rewrites":  [
+                     {
+                         "source":  "/hrnova",
+                         "destination":  "https://hrms-nine-ecru.vercel.app/"
+                     },
+                     {
+                         "source":  "/hrnova/",
+                         "destination":  "https://hrms-nine-ecru.vercel.app/"
+                     },
+                     {
+                         "source":  "/hrnova/:path*",
+                         "destination":  "https://hrms-nine-ecru.vercel.app/:path*"
+                     },
                      {
                          "source":  "/api/:path*",
                          "has":  [
@@ -237,6 +241,18 @@
                      {
                          "source":  "/technovalens/:path*",
                          "destination":  "https://technovalens.vercel.app/:path*"
+                     },
+
+                     {
+                         "source":  "/:path*",
+                         "has":  [
+                                     {
+                                         "type":  "header",
+                                         "key":  "referer",
+                                         "value":  "https?://[^/]+/hrnova(?:[/?].*)?$"
+                                     }
+                                 ],
+                         "destination":  "https://hrms-nine-ecru.vercel.app/:path*"
                      },
 
 {
