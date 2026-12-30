@@ -36,6 +36,26 @@
                          "destination":  "https://hrms-nine-ecru.vercel.app/:path*"
                      },
                      {
+                         "source":  "/starlit/assets/:path*",
+                         "destination":  "https://frontend-seven-silk-lcv373ygdo.vercel.app/assets/:path*"
+                     },
+                     {
+                         "source":  "/starlit/:file(favicon.ico|favicon.svg|manifest.json|logo.svg|logo.png|logo192.png|logo512.png)",
+                         "destination":  "https://frontend-seven-silk-lcv373ygdo.vercel.app/:file"
+                     },
+                     {
+                         "source":  "/starlit",
+                         "destination":  "https://frontend-seven-silk-lcv373ygdo.vercel.app/"
+                     },
+                     {
+                         "source":  "/starlit/",
+                         "destination":  "https://frontend-seven-silk-lcv373ygdo.vercel.app/"
+                     },
+                     {
+                         "source":  "/starlit/:path*",
+                         "destination":  "https://frontend-seven-silk-lcv373ygdo.vercel.app/:path*"
+                     },
+                     {
                          "source":  "/api/:path*",
                          "has":  [
                                      {
