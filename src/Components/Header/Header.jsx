@@ -22,7 +22,7 @@ const navItems = [
       { name: "Techno Biz Connect", path: "/product/techno_biz_connect" },
       { name: "GMBot AI", path: "https://gmbot-murex.vercel.app/" },
       { name: "TechNovaLens", path: "https://technovalens-landingpage.vercel.app/" },
-      { name: "HRNova", path: "/hrnova" },
+      { name: "HRNova", path: "/hrnova/" },
     ],
   },
 
