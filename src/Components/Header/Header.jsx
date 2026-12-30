@@ -23,6 +23,7 @@ const navItems = [
       { name: "GMBot AI", path: "https://gmbot-murex.vercel.app/" },
       { name: "TechNovaLens", path: "https://technovalens-landingpage.vercel.app/" },
       { name: "HRNova", path: "/hrnova/" },
+      { name: "NEXORA", path: "https://nexoro-landing.vercel.app/" },
     ],
   },
 
