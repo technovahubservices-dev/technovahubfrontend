@@ -1,84 +1,126 @@
-import React, { useEffect, useState } from "react";
 
-// ✅ Counter Hook (unchanged but smooth)
-const useCounter = (end, duration = 4000) => {
-  const [count, setCount] = useState(0);
+import React from "react";
+import {
+  BriefcaseBusiness,
+  Settings,
+  Trophy,
+  Users,
+  GraduationCap,
+} from "lucide-react";
 
-  useEffect(() => {
-    let start = 0;
-    const increment = end / (duration / 16);
-
-    const handle = setInterval(() => {
-      start += increment;
-      if (start >= end) {
-        clearInterval(handle);
-        setCount(end);
-      } else {
-        setCount(Math.ceil(start));
-      }
-    }, 16);
-
-    return () => clearInterval(handle);
-  }, [end, duration]);
-
-  return count;
-};
-
-// ✅ Stats Data
 const stats = [
-  { number: 2210, label: "Students Trained" },
-  { number: 1100, label: "Entrepreneurs Trained" },
-  { number: 10, label: "Awards Won" },
-  { number: 15, label: "Courses Offered" },
-  { number: 35, label: "Projects Achieved" },
+  {
+    number: "25+",
+    label: "Projects Delivered",
+    icon: BriefcaseBusiness,
+  },
+  {
+    number: "60+",
+    label: "Automation Subscribers",
+    icon: Settings,
+  },
+  {
+    number: "10+",
+    label: "Awards Won",
+    icon: Trophy,
+  },
+  {
+    number: "1500+",
+    label: "Entrepreneurs Trained",
+    icon: Users,
+  },
+  {
+    number: "5000+",
+    label: "Students Trained",
+    icon: GraduationCap,
+  },
 ];
 
-// ✅ Main Component
 export default function StatsCounter() {
   return (
-    <section className="relative py-24 mt-10 mb-10 overflow-hidden bg-gradient-to-br from-blue-50 via-white to-cyan-50">
-      {/* Decorative glowing shapes */}
-      <div className="absolute -top-24 -left-20 w-80 h-80 bg-blue-200/30 rounded-full blur-3xl animate-pulse"></div>
-      <div className="absolute bottom-0 right-0 w-72 h-72 bg-cyan-200/40 rounded-full blur-3xl animate-pulse"></div>
+    <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-cyan-50 py-12 md:py-16">
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
-        {/* Title Section */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-blue-500 to-cyan-400 drop-shadow-sm">
-            Our Impact in Numbers
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+
+        {/* Section Heading */}
+
+        <div className="mb-8 text-center md:mb-10">
+
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-2 shadow-sm">
+
+            <span className="h-2 w-2 rounded-full bg-blue-600" />
+
+            <span className="text-[10px] font-bold tracking-[0.2em] text-blue-700">
+              OUR ACHIEVEMENTS
+            </span>
+
+          </div>
+
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl md:text-5xl">
+
+            Our Impact in{" "}
+
+            <span className="bg-gradient-to-r from-blue-700 via-blue-500 to-cyan-500 bg-clip-text text-transparent">
+              Numbers
+            </span>
+
           </h2>
-          <p className="text-gray-600 mt-4 max-w-xl mx-auto">
-            We take pride in empowering learners, entrepreneurs, and innovators worldwide.
+
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 md:text-base">
+            Together we are creating a stronger, smarter
+            and more united community.
           </p>
+
+          <div className="mx-auto mt-4 h-[3px] w-14 rounded-full bg-gradient-to-r from-blue-600 to-cyan-400" />
+
         </div>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
-          {stats.map((item, index) => {
-            const count = useCounter(item.number);
+        {/* Achievement Cards */}
+
+        <div className="flex flex-wrap justify-center gap-3 md:gap-5">
+
+          {stats.map((item) => {
+            const Icon = item.icon;
 
             return (
               <div
-                key={index}
-                className="relative group bg-white/70 backdrop-blur-md border border-blue-100 rounded-2xl shadow-sm hover:shadow-xl hover:shadow-blue-200 transition-all duration-300 p-8 text-center"
+                key={item.label}
+                className="group flex w-[calc(50%-6px)] flex-col items-center justify-center rounded-2xl border border-blue-100 bg-white px-3 py-6 text-center shadow-sm transition-shadow duration-300 hover:border-blue-300 hover:shadow-md sm:w-[calc(33.333%-14px)] lg:flex-1 lg:px-4 lg:py-8"
               >
-                {/* Glowing border effect */}
-                <div className="absolute inset-0 rounded-2xl border-2 border-transparent bg-gradient-to-r from-blue-400/30 via-cyan-400/30 to-blue-400/30 opacity-0 group-hover:opacity-100 transition duration-500 blur-sm"></div>
+
+                {/* Icon */}
+
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 md:h-14 md:w-14">
+
+                  <Icon
+                    size={27}
+                    strokeWidth={1.8}
+                    className="text-blue-600"
+                    aria-hidden="true"
+                  />
+
+                </div>
 
                 {/* Number */}
-                <h2 className="relative text-4xl md:text-5xl font-extrabold text-blue-600 mb-2 tracking-tight drop-shadow-sm">
-                  {count}+
-                </h2>
+
+                <div className="mb-2 text-3xl font-extrabold tracking-tight text-blue-700 md:text-4xl lg:text-5xl">
+                  {item.number}
+                </div>
 
                 {/* Label */}
-                <p className="relative text-gray-700 font-medium text-base md:text-lg">
+
+                <p className="max-w-[160px] text-xs font-medium leading-relaxed text-slate-700 sm:text-sm md:text-base">
                   {item.label}
                 </p>
+
               </div>
             );
           })}
+
         </div>
+
       </div>
+
     </section>
   );
 }

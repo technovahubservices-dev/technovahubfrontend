@@ -1,12 +1,12 @@
-import React, { useState, useEffect } from "react";
-import { Menu, X, ChevronDown } from "lucide-react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+
+import React, { useState, useEffect, useRef } from "react";
+import { Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 import logo from "../../assets/images/logoremove.png";
 
 const navItems = [
   { name: "HOME", path: "/" },
   { name: "ABOUT US", path: "/about" },
-
   {
     name: "SERVICES",
     link: [
@@ -26,7 +26,6 @@ const navItems = [
       { name: "NEXORA", path: "https://nexoro-landing.vercel.app/" },
     ],
   },
-
   {
     name: "EVENTS",
     link: [
@@ -44,7 +43,6 @@ const navItems = [
       { name: "Neuro Science", path: "/career/neuro-science" },
     ],
   },
-  
   { name: "CONTACT", path: "/contact" },
 ];
 
@@ -52,193 +50,348 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
-  const location = useLocation();
 
-  const toggleMenu = () => {
-    setIsOpen((prev) => !prev);
+  const location = useLocation();
+  const navRef = useRef(null);
+
+  const isExternal = (path) => /^https?:\/\//i.test(path);
+
+  const isActive = (path) =>
+    path === "/"
+      ? location.pathname === "/"
+      : location.pathname === path ||
+        location.pathname.startsWith(`${path}/`);
+
+  const isItemActive = (item) =>
+    item.path
+      ? isActive(item.path)
+      : item.link?.some(
+          (sub) => !isExternal(sub.path) && isActive(sub.path)
+        );
+
+  const closeMenu = () => {
+    setIsOpen(false);
     setOpenDropdown(null);
   };
 
   const toggleDropdown = (name) => {
     setOpenDropdown((prev) => (prev === name ? null : name));
   };
-  const isExternalLink = (path) => path?.startsWith("http");
-
-  const getLinkClasses = (path) =>
-    `text-[13px] xl:text-sm font-normal transition duration-200 ease-in-out pt-1 ${location.pathname === path
-      ? "text-blue-700 border-b-2 border-blue-700"
-      : "text-gray-900 hover:text-blue-600 hover:border-b-2 hover:border-blue-400"
-    }`;
-
-  const getDropdownButtonClasses = (name) =>
-    `inline-flex items-center gap-1 text-[13px] xl:text-sm font-normal transition duration-200 ease-in-out pt-1 ${
-      openDropdown === name
-        ? "text-blue-700 border-b-2 border-blue-700"
-        : "text-gray-900 hover:text-blue-600 hover:border-b-2 hover:border-blue-400"
-    }`;
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 30);
+
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
-    setIsOpen(false);
-    setOpenDropdown(null);
+    closeMenu();
   }, [location.pathname]);
 
-  return (
-    <nav className="fixed top-0 w-full z-50">
-      <div
-        className={`transition-all duration-300 ${isScrolled ? "backdrop-blur-md bg-white/90 shadow-sm py-1" : "bg-transparent py-2 md:py-3"
-          }`}
-        style={{ paddingBottom: "5px" }}
-      >
-        <div className="max-w-7xl mx-auto px-3 md:px-4">
-          <div className="flex justify-between items-center h-14 md:h-16">
-            {/* LOGO */}
-            <Link to="/">
-              <img
-                src={logo}
-                alt="logo"
-                className="h-10 md:h-12 w-auto object-contain"
-              />
-            </Link>
+  useEffect(() => {
+    const handleOutside = (event) => {
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        closeMenu();
+      }
+    };
 
-            {/* DESKTOP NAV */}
-            <div className="hidden lg:flex items-center gap-4 xl:gap-5">
-              {navItems.map((item) => (
-                <div key={item.name} className="relative flex items-center">
-                  {item.path ? (
-                    <Link to={item.path} className={getLinkClasses(item.path)}>
-                      {item.name}
-                    </Link>
-                  ) : (
+    const handleEscape = (event) => {
+      if (event.key === "Escape") closeMenu();
+    };
+
+    document.addEventListener("pointerdown", handleOutside);
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("pointerdown", handleOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
+  const desktopClasses = (active) =>
+    `relative inline-flex items-center justify-center gap-1.5
+     whitespace-nowrap rounded-full px-3 xl:px-4 py-2.5
+     text-[11px] xl:text-[12px] font-semibold tracking-wide
+     transition-all duration-300
+     focus-visible:outline-none focus-visible:ring-2
+     focus-visible:ring-blue-500
+     ${
+       active
+         ? "bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-[0_4px_18px_rgba(37,99,235,0.30)]"
+         : "text-slate-700 hover:bg-blue-50 hover:text-blue-600 hover:-translate-y-0.5"
+     }`;
+
+  const renderSubLink = (sub, mobile = false) => {
+    const classes = `
+      group flex items-center justify-between gap-3
+      rounded-xl px-4 py-3 text-sm font-medium
+      transition-all duration-200
+      ${
+        !isExternal(sub.path) && isActive(sub.path)
+          ? "bg-blue-50 text-blue-600"
+          : "text-slate-600 hover:bg-blue-50 hover:text-blue-600"
+      }
+      ${mobile ? "w-full" : ""}
+    `;
+
+    const content = (
+      <>
+        <span>{sub.name}</span>
+        <ArrowUpRight
+          size={15}
+          className="shrink-0 opacity-40 transition-all
+                     group-hover:opacity-100
+                     group-hover:translate-x-0.5
+                     group-hover:-translate-y-0.5"
+        />
+      </>
+    );
+
+    return isExternal(sub.path) ? (
+      <a
+        key={sub.name}
+        href={sub.path}
+        onClick={closeMenu}
+        className={classes}
+      >
+        {content}
+      </a>
+    ) : (
+      <Link
+        key={sub.name}
+        to={sub.path}
+        onClick={closeMenu}
+        className={classes}
+      >
+        {content}
+      </Link>
+    );
+  };
+
+  return (
+    <nav
+      ref={navRef}
+      aria-label="Main navigation"
+      className="fixed inset-x-0 top-0 z-50 px-3 sm:px-5 lg:px-8"
+    >
+      <div
+        className={`
+          relative mx-auto max-w-7xl
+          rounded-[22px] lg:rounded-full
+          border border-white/80
+          backdrop-blur-xl
+          transition-all duration-500
+          ${
+            isScrolled
+              ? "mt-2 bg-white/95 shadow-[0_8px_35px_rgba(15,23,42,0.12)]"
+              : "mt-3 lg:mt-5 bg-white/80 shadow-[0_8px_40px_rgba(37,99,235,0.08)]"
+          }
+        `}
+      >
+        <div
+          className="flex h-[64px] lg:h-[74px]
+                     items-center justify-between
+                     px-4 sm:px-5 lg:px-6"
+        >
+          {/* LOGO */}
+          <Link
+            to="/"
+            onClick={closeMenu}
+            className="shrink-0 transition-transform duration-300 hover:scale-105"
+          >
+            <img
+              src={logo}
+              alt="TechnovaHub"
+              className="h-[52px] lg:h-[62px] w-auto object-contain"
+            />
+          </Link>
+
+          {/* DESKTOP NAVIGATION */}
+          <div className="hidden lg:flex items-center gap-1 xl:gap-2">
+            {navItems.map((item) => (
+              <div key={item.name} className="relative">
+                {item.path ? (
+                  <Link
+                    to={item.path}
+                    onClick={closeMenu}
+                    aria-current={isActive(item.path) ? "page" : undefined}
+                    className={desktopClasses(isItemActive(item))}
+                  >
+                    {item.name}
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => toggleDropdown(item.name)}
+                    aria-expanded={openDropdown === item.name}
+                    className={desktopClasses(
+                      isItemActive(item) || openDropdown === item.name
+                    )}
+                  >
+                    {item.name}
+
+                    <ChevronDown
+                      size={13}
+                      className={`transition-transform duration-300 ${
+                        openDropdown === item.name ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                )}
+
+                {/* DESKTOP DROPDOWN */}
+                {item.link && (
+                  <div
+                    className={`
+                      absolute top-full left-1/2
+                      mt-4 w-[250px] -translate-x-1/2
+                      rounded-2xl border border-slate-100
+                      bg-white/95 backdrop-blur-xl p-2
+                      shadow-[0_15px_50px_rgba(15,23,42,0.14)]
+                      origin-top transition-all duration-300
+                      ${
+                        openDropdown === item.name
+                          ? "visible opacity-100 translate-y-0 scale-100"
+                          : "invisible opacity-0 -translate-y-2 scale-95 pointer-events-none"
+                      }
+                    `}
+                  >
+                    <div className="px-4 py-2 text-[10px] font-bold tracking-[0.2em] text-blue-500">
+                      EXPLORE {item.name}
+                    </div>
+
+                    {item.link.map((sub) => renderSubLink(sub))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* MOBILE MENU BUTTON */}
+          <button
+            type="button"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            onClick={() => {
+              setIsOpen((prev) => !prev);
+              setOpenDropdown(null);
+            }}
+            className={`
+              lg:hidden flex h-11 w-11 shrink-0
+              items-center justify-center rounded-2xl
+              transition-all duration-300
+              ${
+                isOpen
+                  ? "bg-blue-600 text-white rotate-90"
+                  : "bg-blue-50 text-blue-600 hover:bg-blue-100"
+              }
+            `}
+          >
+            {isOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
+
+        {/* MOBILE NAVIGATION */}
+        <div
+          className={`
+            lg:hidden absolute inset-x-0 top-full mt-3
+            rounded-[24px] border border-white/90
+            bg-white/95 backdrop-blur-2xl
+            shadow-[0_20px_60px_rgba(15,23,42,0.15)]
+            origin-top transition-all duration-300
+            ${
+              isOpen
+                ? "visible opacity-100 translate-y-0 scale-100"
+                : "invisible opacity-0 -translate-y-3 scale-95 pointer-events-none"
+            }
+          `}
+        >
+          <div
+            className="max-h-[calc(100dvh-110px)]
+                       overflow-y-auto overscroll-contain
+                       p-4 space-y-2"
+          >
+            <div className="px-3 py-2 text-[10px] font-bold tracking-[0.25em] text-slate-400">
+              NAVIGATION
+            </div>
+
+            {navItems.map((item) => (
+              <div key={item.name}>
+                {item.path ? (
+                  <Link
+                    to={item.path}
+                    onClick={closeMenu}
+                    aria-current={isActive(item.path) ? "page" : undefined}
+                    className={`
+                      flex items-center justify-between
+                      rounded-2xl px-4 py-3.5
+                      text-sm font-semibold
+                      transition-all duration-300
+                      ${
+                        isItemActive(item)
+                          ? "bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-lg shadow-blue-200"
+                          : "bg-slate-50 text-slate-700 hover:bg-blue-50 hover:text-blue-600"
+                      }
+                    `}
+                  >
+                    {item.name}
+                    <ArrowUpRight size={16} />
+                  </Link>
+                ) : (
+                  <>
                     <button
                       type="button"
                       onClick={() => toggleDropdown(item.name)}
-                      className={getDropdownButtonClasses(item.name)}
+                      aria-expanded={openDropdown === item.name}
+                      className={`
+                        flex w-full items-center justify-between
+                        rounded-2xl px-4 py-3.5
+                        text-sm font-semibold
+                        transition-all duration-300
+                        ${
+                          openDropdown === item.name || isItemActive(item)
+                            ? "bg-blue-600 text-white shadow-md shadow-blue-200"
+                            : "bg-slate-50 text-slate-700"
+                        }
+                      `}
                     >
                       {item.name}
+
                       <ChevronDown
-                        size={14}
-                        className={`text-blue-500 transition-transform duration-300 ${openDropdown === item.name ? "rotate-180" : ""
-                          }`}
+                        size={17}
+                        className={`transition-transform duration-300 ${
+                          openDropdown === item.name ? "rotate-180" : ""
+                        }`}
                       />
                     </button>
-                  )}
 
-                  {/* DROPDOWN */}
-                  {item.link && (
                     <div
-                      className={`absolute top-full left-0 mt-2 w-56 rounded-xl bg-white shadow-xl border border-gray-100
-                        transform transition-all duration-300 ease-out
-                        ${openDropdown === item.name
-                          ? "opacity-100 translate-y-0 scale-100 visible"
-                          : "opacity-0 -translate-y-3 scale-95 invisible pointer-events-none"
-                        }`}
+                      className={`grid transition-all duration-300 ${
+                        openDropdown === item.name
+                          ? "grid-rows-[1fr] opacity-100"
+                          : "grid-rows-[0fr] opacity-0 invisible"
+                      }`}
                     >
-                      {item.link.map((sub, index) => (
-                        isExternalLink(sub.path) ? (
-                          <a
-                            key={sub.name}
-                            href={sub.path}
-                            onClick={() => setOpenDropdown(null)}
-                            className={`block px-4 py-3 text-sm font-medium text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition
-                            ${index === 0 ? "rounded-t-xl" : ""}
-                            ${index === item.link.length - 1 ? "rounded-b-xl" : ""}`}
-                          >
-                            {sub.name}
-                          </a>
-                        ) : (
-                          <Link
-                            key={sub.name}
-                            to={sub.path}
-                            onClick={() => setOpenDropdown(null)}
-                            className={`block px-4 py-3 text-sm font-medium text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition
-                            ${index === 0 ? "rounded-t-xl" : ""}
-                            ${index === item.link.length - 1 ? "rounded-b-xl" : ""}`}
-                          >
-                            {sub.name}
-                          </Link>
-                        )
-                      ))}
+                      <div className="overflow-hidden">
+                        <div className="ml-4 mt-2 mb-2 border-l-2 border-blue-100 pl-2">
+                          {item.link.map((sub) =>
+                            renderSubLink(sub, true)
+                          )}
+                        </div>
+                      </div>
                     </div>
-                  )}
-                </div>
-              ))}
+                  </>
+                )}
+              </div>
+            ))}
+
+            <div className="pt-4 pb-1 text-center text-[10px] font-medium tracking-[0.2em] text-slate-400">
+              INNOVATE WITH TECHNOVAHUB
             </div>
-
-            {/* MOBILE TOGGLE */}
-            <button
-              onClick={toggleMenu}
-              className="lg:hidden p-2 rounded-md hover:bg-gray-100 transition"
-              aria-label="Toggle menu"
-              aria-expanded={isOpen}
-            >
-              {isOpen ? <X className="text-gray-900" /> : <Menu className="text-gray-900" />}
-            </button>
-          </div>
-        </div>
-
-        {/* MOBILE MENU */}
-        <div
-          className={`lg:hidden absolute top-full left-0 w-full transition-all duration-300 ease-in-out bg-white shadow-lg ${isOpen
-            ? "max-h-[calc(100vh-84px)] opacity-100 overflow-y-auto"
-            : "max-h-0 opacity-0 overflow-hidden"
-            }`}
-        >
-          <div className="px-4 py-6 space-y-4 flex flex-col items-center">
-            {navItems.flatMap((item) =>
-              item.path ? (
-                <NavLink
-                  key={item.name}
-                  to={item.path}
-                  onClick={toggleMenu}
-                  className={({ isActive }) =>
-                    `block w-full text-center py-3 text-lg font-normal transition rounded-lg
-                    ${isActive
-                      ? "bg-blue-50 text-blue-700"
-                      : "text-gray-800 hover:bg-gray-50 hover:text-blue-600"
-                    }`
-                  }
-                >
-                  {item.name}
-                </NavLink>
-              ) : (
-                <div key={item.name} className="w-full text-center space-y-2">
-                  <div className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2 mt-4 border-b border-gray-100 pb-1">{item.name}</div>
-                  {item.link.map((sub) => (
-                    isExternalLink(sub.path) ? (
-                      <a
-                        key={sub.name}
-                        href={sub.path}
-                        onClick={toggleMenu}
-                        className="block w-full text-center py-2 text-base font-medium transition rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-50"
-                      >
-                        {sub.name}
-                      </a>
-                    ) : (
-                      <NavLink
-                        key={sub.name}
-                        to={sub.path}
-                        onClick={toggleMenu}
-                        className={({ isActive }) =>
-                          `block w-full text-center py-2 text-base font-medium transition rounded-lg
-                        ${isActive
-                            ? "text-blue-700 bg-blue-50"
-                            : "text-gray-600 hover:text-blue-600 hover:bg-gray-50"
-                          }`
-                        }
-                      >
-                        {sub.name}
-                      </NavLink>
-                    )
-                  ))}
-                </div>
-              )
-            )}
           </div>
         </div>
       </div>

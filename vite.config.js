@@ -15,4 +15,13 @@ export default defineConfig({
     outDir: "dist", 
   },
   base: "/", 
+  server: {
+    proxy: {
+      "/api": {
+        target: "https://technovahub-solution-backend-zz9h.onrender.com",
+        changeOrigin: true,
+        secure: true,
+      },
+    },
+  },
 });

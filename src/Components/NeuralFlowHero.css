@@ -1,0 +1,124 @@
+/* TechnovaHub — Neural data flow hero. No global selectors or dependencies. */
+.tn-flow-hero,.tn-flow-hero * {box-sizing:border-box;}
+.tn-flow-hero {
+  --tn-flow-ink:#111b31;
+  --tn-flow-blue:#125ee7;
+  position:relative; isolation:isolate; overflow:hidden;
+  min-height:clamp(650px,calc(100vh - 85px),910px);
+  min-height:clamp(650px,calc(100svh - 85px),910px);
+  display:flex; align-items:center;
+  background:#f9fcff;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  color:var(--tn-flow-ink);
+}
+.tn-flow-art {position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;}
+.tn-flow-visual {
+  position:absolute;inset:0;
+  transform:translate3d(var(--tn-flow-x,0px),var(--tn-flow-y,0px),0) scale(1.025);
+  transform-origin:50% 50%;
+  transition:transform .65s cubic-bezier(.2,.8,.2,1);
+  will-change:transform;
+}
+.tn-flow-picture,.tn-flow-image,.tn-flow-signals {position:absolute;display:block;inset:0;width:100%;height:100%;}
+.tn-flow-image {object-fit:cover;object-position:50% 50%;max-width:none;animation:tn-flow-art-reveal 1.25s cubic-bezier(.15,1,.3,1) both;}
+.tn-flow-signals {pointer-events:none;}
+.tn-flow-scrim {
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at 22% 46%,rgba(255,255,255,.94) 0%,rgba(255,255,255,.82) 22%,rgba(255,255,255,.49) 41%,transparent 67%);
+  pointer-events:none;
+}
+.tn-flow-inner {
+  width:min(calc(100% - clamp(48px,9vw,172px)),1440px);
+  margin-inline:auto;position:relative;z-index:1;
+  padding-block:clamp(55px,7vh,100px);
+}
+.tn-flow-copy {width:min(610px,48%);min-width:0;}
+.tn-flow-eyebrow {
+  margin:0 0 clamp(18px,2.4vh,26px);
+  display:inline-block;font-size:12px;line-height:1.5;
+  font-weight:700;letter-spacing:.15em;color:#2856a1;
+  animation:tn-flow-rise .55s cubic-bezier(.2,.8,.2,1) both;
+}
+.tn-flow-heading {
+  margin:0 0 clamp(22px,3vh,34px);
+  font-size:clamp(43px,4.65vw,83px);font-weight:740;
+  line-height:.99;letter-spacing:-.053em;color:var(--tn-flow-ink);
+  text-transform:none;display:block;
+}
+.tn-flow-heading > span {display:block;animation:tn-flow-rise .82s cubic-bezier(.17,.84,.27,1) both;}
+.tn-flow-heading > span:nth-child(2) {animation-delay:.08s;}
+.tn-flow-heading > span:nth-child(3) {animation-delay:.16s;}
+.tn-flow-heading > span:nth-child(4) {animation-delay:.24s;}
+.tn-flow-heading .tn-flow-accent {color:var(--tn-flow-blue); background:linear-gradient(102deg,#0751df 5%,#216af0 66%,#137bc7);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.tn-flow-detail {padding-left:18px;border-left:2px solid #1467e6;animation:tn-flow-rise .85s .22s cubic-bezier(.2,.8,.2,1) both;}
+.tn-flow-detail h2 {margin:0 0 10px;color:#23436c;font-size:clamp(22px,2vw,32px);font-weight:600;line-height:1.25;letter-spacing:-.026em;}
+.tn-flow-detail p {color:#4a5d74;font-size:clamp(15px,1.06vw,17px);line-height:1.65;max-width:470px;margin:0;font-weight:400;}
+.tn-flow-actions {margin-top:27px;display:flex;align-items:center;animation:tn-flow-rise .85s .34s cubic-bezier(.2,.8,.2,1) both;}
+.tn-flow-cta {
+  display:inline-flex;align-items:center;justify-content:center;gap:22px;
+  min-height:51px;padding:12px 22px;border-radius:100px;text-decoration:none;
+  font-size:12px;letter-spacing:.055em;font-weight:700;line-height:1.3;
+  color:#fff!important;background:#0858e9;border:1px solid #0858e9;
+  box-shadow:0 9px 25px rgba(0,66,184,.18);
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.tn-flow-cta span {font-size:18px;font-weight:500;}
+.tn-flow-cta:hover {transform:translateY(-2px);background:#064bc9;box-shadow:0 13px 27px rgba(0,66,184,.26);}
+.tn-flow-cta:focus-visible {outline:3px solid #0b67cc;outline-offset:5px;}
+@keyframes tn-flow-rise {from {opacity:0;transform:translateY(17px)}to {opacity:1;transform:translateY(0)}}
+@keyframes tn-flow-art-reveal {from {opacity:.3;filter:blur(9px)}to {opacity:1;filter:blur(0)}}
+@media (min-width:1700px) {.tn-flow-inner{width:min(calc(100% - 156px),1540px);}.tn-flow-copy{width:min(650px,48%);}}
+@media (max-width:1100px) and (min-width:801px) {
+  .tn-flow-hero{min-height:680px;}
+  .tn-flow-copy{width:53%;}
+  .tn-flow-heading{font-size:clamp(42px,5.15vw,57px);}
+  .tn-flow-scrim{background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.92) 28%,rgba(255,255,255,.72) 42%,transparent 76%);}
+}
+/* Mobile uses the same full-bleed layered design as desktop. The
+   portrait artwork is sized for the phone, not cropped from a landscape. */
+@media (max-width:800px) {
+  .tn-flow-hero {
+    display:flex;align-items:flex-start;
+    min-height:100vh;min-height:100svh;
+    padding:0;background:#f9fcff;
+  }
+  .tn-flow-art {inset:0;height:auto;width:100%;}
+  .tn-flow-visual {transform:none;transition:none;}
+  .tn-flow-image {object-fit:cover;object-position:50% 50%;}
+  .tn-flow-scrim {
+    background:radial-gradient(ellipse at 25% 38%,
+      rgba(255,255,255,.83) 0%,rgba(255,255,255,.64) 33%,
+      rgba(255,255,255,.10) 65%,transparent 82%);
+  }
+  .tn-flow-inner {
+    width:min(calc(100% - 40px),570px);
+    padding:clamp(108px,15svh,154px) 0 clamp(80px,16svh,145px);
+  }
+  .tn-flow-copy {width:min(100%,440px);text-align:left;}
+  .tn-flow-eyebrow {font-size:10px;margin:0 0 19px;letter-spacing:.145em;}
+  .tn-flow-heading {
+    font-size:clamp(34px,9.35vw,58px);
+    line-height:1.025;letter-spacing:-.05em;margin:0 0 25px;
+  }
+  .tn-flow-heading > span {display:block;}
+  .tn-flow-detail {padding-left:13px;border-left:2px solid #1467e6;}
+  .tn-flow-detail h2 {font-size:clamp(21px,5.3vw,30px);margin:0 0 9px;}
+  .tn-flow-detail p {font-size:14px;line-height:1.63;margin:0;max-width:350px;}
+  .tn-flow-actions {justify-content:flex-start;margin-top:23px;}
+  .tn-flow-cta {min-height:48px;padding-inline:20px;gap:15px;}
+}
+@media (max-width:365px) {
+  .tn-flow-inner{width:calc(100% - 32px);padding-top:100px;}
+  .tn-flow-heading{font-size:clamp(30px,9.1vw,34px);}
+  .tn-flow-detail h2{font-size:19px;}
+  .tn-flow-detail p{font-size:13px;}
+}
+@media (min-width:601px) and (max-width:800px) {
+  .tn-flow-copy{width:min(100%,490px);}
+  .tn-flow-inner{padding-top:clamp(120px,15svh,155px);}
+}
+@media (prefers-reduced-motion:reduce) {
+  .tn-flow-hero *, .tn-flow-hero *::before, .tn-flow-hero *::after {animation:none!important;transition:none!important;}
+  .tn-flow-visual{transform:none;}
+  .tn-flow-signals{display:none;}
+}

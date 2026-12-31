@@ -56,6 +56,28 @@
                          "destination":  "https://frontend-seven-silk-lcv373ygdo.vercel.app/:path*"
                      },
                      {
+                         "source":  "/assets/:path*",
+                         "has":  [
+                                     {
+                                         "type":  "header",
+                                         "key":  "referer",
+                                         "value":  "https?://[^/]+/starlit(?:[/?].*)?$"
+                                     }
+                                 ],
+                         "destination":  "https://frontend-seven-silk-lcv373ygdo.vercel.app/assets/:path*"
+                     },
+                     {
+                         "source":  "/:file(favicon.ico|favicon.svg|manifest.json|logo.svg|logo.png|logo192.png|logo512.png)",
+                         "has":  [
+                                     {
+                                         "type":  "header",
+                                         "key":  "referer",
+                                         "value":  "https?://[^/]+/starlit(?:[/?].*)?$"
+                                     }
+                                 ],
+                         "destination":  "https://frontend-seven-silk-lcv373ygdo.vercel.app/:file"
+                     },
+                     {
                          "source":  "/api/:path*",
                          "has":  [
                                      {
