@@ -57,7 +57,7 @@ const AboutUs = () => {
         variants={item}
         className="mt-6 text-gray-600 text-base sm:text-lg leading-relaxed"
       >
-        At <span className="font-bold text-black">Technovahub</span>, we build
+        At <span className="font-bold text-black">TechnovaHub</span>, we build
         smart systems and 
         <span className="text-blue-600 font-semibold"> AI powered platforms </span>
         that streamline operations, enhance decision making and drive digital

@@ -30,7 +30,7 @@ const navItems = [
     name: "EVENTS",
     link: [
       { name: "Gallery", path: "/gallery" },
-      { name: "7Days-Ai-challange", path: "/7Days-AI-innovation" },
+      { name: "7 Day AI Challenge", path: "/7Days-AI-innovation" },
       { name: "Young Innovator", path: "/young-innovator" },
     ],
   },

@@ -129,7 +129,7 @@ const Contact = () => {
 
             <div className="relative overflow-hidden rounded-3xl border border-blue-100 shadow-xl hover:shadow-2xl transition-transform duration-500 group-hover:scale-[1.02] w-full h-full">
               <iframe
-                title="Technovahub Location"
+                title="TechnovaHub Location"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.5204113856966!2d79.8105151147982!3d11.928178391930036!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5361f3c6c00001%3A0x1234567890abcdef!2s48%20Lawspet%20Main%20Rd%2C%20Puducherry%2C%20India!5e0!3m2!1sen!2sin!4v1695792000000!5m2!1sen!2sin"
                 width="100%"
                 height="100%"

@@ -16,28 +16,28 @@ const features = [
   {
     number: "01",
     icon: BrainCircuit,
-    title: "AI-led thinking",
+    title: "AI Driven Thinking",
     description:
       "Identify opportunities where AI can reduce repetitive work and support better decisions.",
   },
   {
     number: "02",
     icon: Target,
-    title: "Business-first solutions",
+    title: "Business First Solutions",
     description:
-      "Start with the process, people and outcome—not technology for its own sake.",
+      "Start with the process, people and outcomes rather than technology for its own sake.",
   },
   {
     number: "03",
     icon: Network,
-    title: "Connected digital systems",
+    title: "Connected Digital Systems",
     description:
       "Bring customer, employee, operational and business information into useful workflows.",
   },
   {
     number: "04",
     icon: TrendingUp,
-    title: "Practical enablement",
+    title: "Practical Enablement",
     description:
       "Support adoption through implementation, guidance, training and continuous improvement.",
   },
@@ -424,9 +424,9 @@ const VisionMission = () => {
             on helping businesses modernise operations, improve
             productivity and create better customer and employee
             experiences. We work with organisations to understand
-            real-world challenges and shape technology solutions around
+            real world challenges and shape technology solutions around
             their goals. Our approach combines business understanding,
-            software development, automation and data-led thinking.
+            software development, automation and data driven thinking.
             From a focused workflow improvement to a connected digital
             platform, we aim to make technology accessible, meaningful
             and impactful.

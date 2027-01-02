@@ -7,7 +7,7 @@ import sample4 from "../assets/images/banner4.mp4";
 import sample5 from "../assets/images/banner4.mp4";
 
 const videos = [
-  { src: sample1, title: "Artificial Intelligence", desc: "Workshop @ Technovahub • 2025", big: true },
+  { src: sample1, title: "Artificial Intelligence", desc: "Workshop @ TechnovaHub • 2025", big: true },
   { src: sample2, title: "AI Lab", desc: "Hands-on Demo" },
   { src: sample3, title: "Machine Learning", desc: "Interactive Projects" },
   { src: sample4, title: "Robotics & Vision", desc: "Future Tech" },
@@ -30,7 +30,7 @@ const VideoBanner = () => {
             </span>
           </h2>
           <p className="text-gray-600">
-            A glimpse into our workshops, innovations, and hands-on sessions.
+            A glimpse into our workshops, innovations and hands on sessions.
           </p>
         </div>
 

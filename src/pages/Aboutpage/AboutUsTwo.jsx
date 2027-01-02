@@ -81,9 +81,9 @@ function AboutUsTwo() {
 
         <p className="text-gray-600 text-center mt-4 max-w-4xl mx-auto 
                 text-base md:text-lg leading-relaxed">
-          We serve Governments, Public and Private Sectors, Small and Medium Enterprises,
-          Microfinancing institutions and Cooperative Societies. Each industry is unique
-          and we deliver tailored solutions to meet their specific needs.
+          We serve governments, public and private sectors, small and medium enterprises,
+          microfinancing institutions and cooperative societies. Each industry is unique,
+          and we deliver tailored solutions to meet its specific needs.
         </p>
 
         {/* Industry Cards */}
@@ -146,10 +146,10 @@ function AboutUsTwo() {
             </div>
             <div className="p-5">
               <h3 className="text-lg font-semibold text-blue-600 mb-2 tracking-wide">
-                Start ups
+                Start Ups
               </h3>
               <p className="text-gray-700 text-base leading-relaxed tracking-wide">
-                We help start ups scale faster with CRM, automation, and digital strategies.
+                We help start ups scale faster with CRM, automation and digital strategies.
               </p>
             </div>
           </div>

@@ -129,7 +129,7 @@ export default function Background({ onOpenChat }) {
         {/* Hero */}
         <div className="tvh-hero">Driving the Future Where<br /><b>Innovation Meets Automation</b></div>
         <div className="tvh-hero-sub">
-          AI-powered training, enterprise automation, and intelligent products for 200+ brands.
+          AI powered training, enterprise automation and intelligent products for 200+ brands.
           From Puducherry to the world.
         </div>
 

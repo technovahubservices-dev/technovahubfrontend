@@ -5,7 +5,7 @@ import { Bot, MessageSquare, Lightbulb, Network } from "lucide-react";
 const features = [
   {
     icon: <Bot className="w-8 h-8 text-white" />,
-    title: "Build No-code AI Agent",
+    title: "Build No Code AI Agents",
     desc: "Create intelligent agents without writing a single line of code.",
     gradient: "from-purple-500 to-pink-500",
   },
@@ -18,12 +18,12 @@ const features = [
   {
     icon: <Lightbulb className="w-8 h-8 text-white" />,
     title: "Problem Solving with Tech",
-    desc: "Learn to leverage technology for real-world challenges.",
+    desc: "Learn to leverage technology for real world challenges.",
     gradient: "from-amber-400 to-orange-500",
   },
   {
     icon: <Network className="w-8 h-8 text-white" />,
-    title: "Real-world AI Integration",
+    title: "Real World AI Integration",
     desc: "Understand how AI integrates into practical solutions.",
     gradient: "from-green-500 to-emerald-600",
   },
@@ -53,7 +53,7 @@ const WhatYouWillGain = () => {
           transition={{ delay: 0.2, duration: 0.6 }}
           className="text-gray-600 max-w-2xl mx-auto mb-12"
         >
-          Transform your skills with hands-on experience in AI innovation and real-world application.
+          Transform your skills with hands on experience in AI innovation and real world application.
         </motion.p>
 
         {/* Feature Grid */}

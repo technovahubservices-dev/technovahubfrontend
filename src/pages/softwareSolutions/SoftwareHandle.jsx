@@ -18,7 +18,7 @@ const services = [
   },
   {
     title: "Automation Consulting",
-    desc: "Our professional, highly qualified consultants are proven business optimizers. We identify inefficiencies and design tailored automation solutions that drive measurable results.",
+    desc: "Our professional, highly qualified consultants are proven business optimisers. We identify inefficiencies and design tailored automation solutions that drive measurable results.",
     icon: MessageCircle,
   },
   {
@@ -28,12 +28,12 @@ const services = [
   },
   {
     title: "Training",
-    desc: "Customized meaningful user training to maximize acceptance. We create engaging learning experiences that empower your team to leverage new tools effectively.",
+    desc: "Customised, meaningful user training to maximise acceptance. We create engaging learning experiences that empower your team to leverage new tools effectively.",
     icon: GraduationCap,
   },
   {
     title: "Customisation",
-    desc: "Our approach to customization reflects our focus on customer needs. We craft bespoke solutions that align perfectly with your specific workflows and objectives.",
+    desc: "Our approach to customisation reflects our focus on customer needs. We craft bespoke solutions that align perfectly with your specific workflows and objectives.",
     icon: Sliders,
   },
   {

@@ -21,15 +21,15 @@ import {
 const services = [
   {
     icon: BrainCircuit,
-    title: "AI & Generative AI Solutions",
+    title: "Generative AI Solutions",
     description:
-      "Develop AI assistants, intelligent agents, knowledge assistants and prompt-led workflows to simplify operations and support smarter business decisions.",
+      "Develop AI assistants, intelligent agents, knowledge assistants and prompt based workflows to simplify operations and support smarter business decisions.",
   },
   {
     icon: Workflow,
     title: "Business Process Automation",
     description:
-      "Automate business workflows, task routing, notifications, approvals and follow-ups to reduce repetitive work and improve operational efficiency.",
+      "Automate business workflows, task routing, notifications, approvals and follow ups to reduce repetitive work and improve operational efficiency.",
   },
   {
     icon: Code2,
@@ -45,9 +45,9 @@ const services = [
   },
   {
     icon: ShieldCheck,
-    title: "Secure App Development",
+    title: "Secure Application Development",
     description:
-      "Build software with strong security principles and latest best practices for peace of mind and compliance.",
+      "Build software with strong security principles and the latest best practices for peace of mind and compliance.",
   },
   {
     icon: MessageCircle,
@@ -65,11 +65,11 @@ const services = [
     icon: Mail,
     title: "Email Automation",
     description:
-      "Automate your email campaigns with personalized messages, scheduling and analytics to drive conversions and customer loyalty.",
+      "Automate your email campaigns with personalised messages, scheduling and analytics to drive conversions and customer loyalty.",
   },
   {
     icon: Users,
-    title: "HR & Workforce Technology",
+    title: "HR and Workforce Technology",
     description:
       "Manage employee information, attendance, performance and workforce processes with intelligent HRMS and employee tracking solutions.",
   },
@@ -89,7 +89,7 @@ const services = [
     icon: Database,
     title: "Database Development",
     description:
-      "Design and optimize reliable database solutions with strong data modeling, fast queries and secure storage to support business critical operations.",
+      "Design and optimise reliable database solutions with strong data modelling, fast queries and secure storage to support business critical operations.",
   },
   {
     icon: Smartphone,
@@ -107,7 +107,7 @@ const services = [
     icon: GraduationCap,
     title: "Technology Training & Enablement",
     description:
-      "Empower teams through AI awareness sessions, hands-on workshops, role-based learning and technology adoption support.",
+      "Empower teams through AI awareness sessions, hands on workshops, role based learning and technology adoption support.",
   },
 ];
 

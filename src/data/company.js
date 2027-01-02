@@ -8,7 +8,7 @@ import {
   Trophy,
 } from "lucide-react";
 
-export const COMPANY_PROFILE = `TechnovaHub (unit of Aroun Groups) — $2.6 Billion Technology Company
+export const COMPANY_PROFILE = `TechnovaHub (unit of Aroun Groups): $2.6 Billion Technology Company
 HQ: No.48 KANAGAN THOTTAM VEEDHY, LAWSPET MAIN ROAD, Puducherry - 605008, India
 Phone: +91 9629600230 | +91 9003530230
 Email: technovahubcareer@gmail.com | Website: technovahub.in
@@ -17,7 +17,7 @@ Tagline: "WE AUTOMATE THE ROUTINE, SO YOU CAN INNOVATE THE EXTRAORDINARY"
 VISION: Nationally recognized hub of excellence in tech education, IT services and automation-driven innovation.
 MISSION: Empower learners with industry-relevant skills through hands-on training and real-world projects.
 
-COURSES (all hands-on, project-based):
+COURSES (all hands on, project based):
 Web Development (HTML/CSS/JS/React), Python (beginner to master), Data Science & Big Data Analytics,
 Machine Learning & AI, IoT with Sensors & Actuators, Robotics (basic to advanced),
 Full Stack Development, Soft Skills & Communication, Cybersecurity, Cloud Computing, Blockchain
@@ -27,8 +27,8 @@ Facilities: Smart Classrooms, Practical Labs, Spacious Workspaces, Seminar Hall,
 Working hours: 9AM-9PM daily
 
 PRODUCTS:
-1. NEXION — WhatsApp + AI Voice Automation Platform (Meta Certified)
-   WhatsApp Broadcast (bulk messaging, rich media, real-time tracking),
+1. NEXION: WhatsApp + AI Voice Automation Platform (Meta Certified)
+   WhatsApp Broadcast (bulk messaging, rich media, real time tracking),
    Smart Automation (abandoned cart, lead qualification, 24/7 support),
    Template Messaging (Meta-approved OTP, promotional, transactional),
    AI Voice Broadcast (auto-call thousands, natural AI voice, multi-language),

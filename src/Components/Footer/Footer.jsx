@@ -40,7 +40,7 @@ const Footer = () => {
             </h1>
             <p className="text-gray-600 leading-relaxed max-w-sm mx-auto md:mx-0 text-sm md:text-base">
               Empowering your digital journey with innovative solutions,
-              cutting-edge courses, and modern tech services.
+              cutting edge courses and modern technology services.
             </p>
 
             {/* Social Icons */}

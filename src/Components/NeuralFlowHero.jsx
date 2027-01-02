@@ -10,7 +10,7 @@ export default function NeuralFlowHero({
   headlineFirst = 'WHERE INNOVATION',
   headlineSecond = 'MEETS AUTOMATION',
   dynamicTitle = 'Intelligent Automation',
-  description = 'Leveraging smart systems to streamline workflows, optimize efficiency and empower businesses to achieve more with technology.',
+  description = 'Leveraging smart systems to streamline workflows, optimise efficiency and empower businesses to achieve more with technology.',
   cta,
 }) {
   const hero = useRef(null);

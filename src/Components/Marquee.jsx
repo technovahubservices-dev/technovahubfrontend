@@ -6,7 +6,7 @@ const Marquee = () => {
   return (
     <section
       className={`tn-energy-marquee ${paused ? "tn-paused" : ""}`}
-      aria-label="We automate the routine — so you can innovate the extraordinary"
+      aria-label="We automate the routine so you can innovate the extraordinary"
     >
       {/* Ambient background */}
       <div className="tn-energy-glow" />
@@ -47,7 +47,7 @@ const Marquee = () => {
                 WE AUTOMATE THE ROUTINE
               </span>
 
-              <span className="tn-marquee-dash">—</span>
+              <span className="tn-marquee-dash" aria-hidden="true">•</span>
 
               <span className="tn-marquee-gradient">
                 SO YOU CAN INNOVATE THE EXTRAORDINARY

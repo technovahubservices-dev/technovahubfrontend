@@ -27,10 +27,10 @@ const Softwarebanner = () => {
             </h3>
 
             <p className="text-gray-600 leading-relaxed max-w-full sm:max-w-xl">
-              If you are looking for a true professional company then you are at
-              the right place for your solution. We have a complete team of
-              designers and developers to give a perfect blend of interactivity
-              and creativity.
+              If you are looking for a professional technology partner, you are
+              in the right place. Our complete team of designers and developers
+              combines interactivity with creativity to deliver effective
+              solutions.
             </p>
 
             <p className="text-gray-700 leading-relaxed max-w-full sm:max-w-xl bg-blue-50 border-l-4 border-blue-500 rounded-r-lg px-4 py-3 shadow-sm">
@@ -40,7 +40,7 @@ const Softwarebanner = () => {
               <span className="font-semibold text-blue-700">
                 AI Agents, RAG and Large Language Models (LLMs)
               </span>
-              . Our solutions help organizations{" "}
+              . Our solutions help organisations{" "}
               <span className="font-semibold text-blue-700">
                 streamline operations
               </span>
@@ -52,14 +52,14 @@ const Softwarebanner = () => {
               <li className="flex items-start gap-2 sm:gap-3">
                 <span className="mt-2 flex-shrink-0 w-2 h-2 rounded-full bg-blue-500"></span>
                 <span className="text-gray-700 leading-relaxed hover:text-blue-600 transition-colors text-sm sm:text-base">
-                  Technova Hub delivers automation solutions for industrial
+                  TechnovaHub delivers automation solutions for industrial
                   workflows, improving efficiency and operational performance.
                 </span>
               </li>
               <li className="flex items-start gap-2 sm:gap-3">
                 <span className="mt-2 flex-shrink-0 w-2 h-2 rounded-full bg-blue-500"></span>
                 <span className="text-gray-700 leading-relaxed hover:text-blue-600 transition-colors text-sm sm:text-base">
-                  We enable businesses to manage and optimize operations through
+                  We enable businesses to manage and optimise operations through
                   AI driven solutions.
                 </span>
               </li>
