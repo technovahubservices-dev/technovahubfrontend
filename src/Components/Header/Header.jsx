@@ -20,7 +20,7 @@ const navItems = [
       { name: "Nexion", path: "/product/nexion" },
       { name: "Trackpulse", path: "/product/trackpulse" },
       { name: "Techno Biz Connect", path: "/product/techno_biz_connect" },
-      { name: "GMBot AI", path: "https://gmbot-murex.vercel.app/" },
+      { name: "GMBot AI", path: "/gmbot/", fullDocument: true },
       { name: "TechNovaLens", path: "https://technovalens-landingpage.vercel.app/" },
       { name: "HRNova", path: "https://hrnova-landing.vercel.app/" },
       { name: "NEXORA", path: "https://nexoro-landing.vercel.app/" },
@@ -55,6 +55,7 @@ const Navbar = () => {
   const navRef = useRef(null);
 
   const isExternal = (path) => /^https?:\/\//i.test(path);
+  const isDocumentNavigation = (sub) => isExternal(sub.path) || sub.fullDocument;
 
   const isActive = (path) =>
     path === "/"
@@ -131,7 +132,7 @@ const Navbar = () => {
       rounded-xl px-4 py-3 text-sm font-medium
       transition-all duration-200
       ${
-        !isExternal(sub.path) && isActive(sub.path)
+        !isDocumentNavigation(sub) && isActive(sub.path)
           ? "bg-blue-50 text-blue-600"
           : "text-slate-600 hover:bg-blue-50 hover:text-blue-600"
       }
@@ -151,7 +152,7 @@ const Navbar = () => {
       </>
     );
 
-    return isExternal(sub.path) ? (
+    return isDocumentNavigation(sub) ? (
       <a
         key={sub.name}
         href={sub.path}

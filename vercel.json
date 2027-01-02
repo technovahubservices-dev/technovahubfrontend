@@ -2,6 +2,11 @@
 {
     "redirects":  [
                       {
+                          "source":  "/gmbot",
+                          "destination":  "/gmbot/",
+                          "permanent":  false
+                      },
+                      {
                           "source":  "/test_certificate",
                           "destination":  "/test_certificates",
                           "permanent":  false
@@ -23,6 +28,14 @@
                       }
                     ],
     "rewrites":  [
+                     {
+                         "source":  "/gmbot/",
+                         "destination":  "https://gmbot-murex.vercel.app/"
+                     },
+                     {
+                         "source":  "/gmbot/:path*",
+                         "destination":  "https://gmbot-murex.vercel.app/:path*"
+                     },
                      {
                          "source":  "/hrnova",
                          "destination":  "https://hrms-nine-ecru.vercel.app/"

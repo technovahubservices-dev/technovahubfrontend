@@ -79,7 +79,7 @@
 @media (max-width:800px) {
   .tn-flow-hero {
     display:flex;align-items:flex-start;
-    min-height:100vh;min-height:100svh;
+    min-height:0;
     padding:0;background:#f9fcff;
   }
   .tn-flow-art {inset:0;height:auto;width:100%;}
@@ -92,7 +92,7 @@
   }
   .tn-flow-inner {
     width:min(calc(100% - 40px),570px);
-    padding:clamp(108px,15svh,154px) 0 clamp(80px,16svh,145px);
+    padding:clamp(108px,15svh,154px) 0 48px;
   }
   .tn-flow-copy {width:min(100%,440px);text-align:left;}
   .tn-flow-eyebrow {font-size:10px;margin:0 0 19px;letter-spacing:.145em;}
