@@ -10,7 +10,7 @@ import wipro from "../assets/clients/lo6.png";
 
 import technovaLogo from "../assets/images/logo.png";
 
-// Automatically load all numbered client logos
+// Display the approved 31-logo client list in the reference-image order.
 const logoFiles = import.meta.glob(
   "../assets/clients/*.{png,jpg,jpeg,webp,svg,avif}",
   {
@@ -48,6 +48,7 @@ const clients = Object.entries(logoFiles)
       alt: clientNames[id] || `Client logo ${id}`,
     };
   })
+  .filter((client) => client.id >= 21 && client.id <= 51)
   .sort((a, b) => a.id - b.id);
 
 const experts = [
