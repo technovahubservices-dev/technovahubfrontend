@@ -1,6 +1,8 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import vidhyavathiImage from "../assets/leaders/Vidhyavathi.jpeg";
+
+import React from "react";
+import { motion } from "framer-motion";
+
+import vidhyavathiImage from "../assets/vidhyavathi-new.webp";
 import arunkumarImage from "../assets/leaders/arunkumar-profile.png";
 
 const leaders = [
@@ -23,133 +25,124 @@ const leaders = [
 ];
 
 const LeadersSection = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  const activeLeader = leaders[activeIndex];
-  const nextIndex = (activeIndex + 1) % leaders.length;
-  const nextLeader = leaders[nextIndex];
-
-  const handleSwitchLeader = () => {
-    setActiveIndex(nextIndex);
-  };
-
   return (
-    <section className="py-24 bg-white overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6">
-        
-        {/* Header Section */}
-        <div className="text-center mb-16">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-4xl md:text-5xl font-bold text-gray-900 mb-6"
-          >
-            Guided by <span className="text-blue-600">experienced leaders</span>
-          </motion.h2>
-          <motion.div 
-            initial={{ width: 0 }}
-            whileInView={{ width: 96 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="h-1 bg-blue-600 mx-auto rounded-full"
-          ></motion.div>
-        </div>
+    <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#f3f8ff] to-white py-14 md:py-24">
 
-        {/* Main Content Grid */}
-        <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-start justify-center">
-          
-          {/* LEFT COLUMN: Large Active Image */}
-          <div className="lg:w-5/12 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[350px] h-[500px]">
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={activeLeader.id}
-                  src={activeLeader.img}
-                  alt={activeLeader.name}
-                  initial={{ opacity: 0, scale: 0.98 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 1.02 }}
-                  transition={{ duration: 0.5, ease: "easeInOut" }}
-                  className="w-full h-full object-cover rounded-2xl shadow-2xl bg-gray-50 absolute inset-0"
+      {/* Background decoration */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-40 top-20 h-[400px] w-[400px] rounded-full bg-blue-200/30 blur-[100px]"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 bottom-10 h-[400px] w-[400px] rounded-full bg-sky-200/30 blur-[100px]"
+      />
+
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+
+        {/* Section heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mb-10 text-center md:mb-14"
+        >
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-2">
+            <span className="h-2 w-2 rounded-full bg-blue-600" />
+
+            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-700">
+              Our Leadership
+            </span>
+          </div>
+
+          <h2 className="text-3xl font-bold leading-tight text-[#102342] sm:text-4xl md:text-5xl">
+            Guided by{" "}
+            <span className="text-blue-600">
+              experienced leaders
+            </span>
+          </h2>
+
+          <div className="mx-auto mt-5 h-1 w-20 rounded-full bg-gradient-to-r from-blue-700 to-sky-400" />
+        </motion.div>
+
+        {/* Leadership cards */}
+        <div className="grid grid-cols-1 items-stretch gap-7 md:grid-cols-2 md:gap-10">
+
+          {leaders.map((leader, index) => (
+            <motion.article
+              key={leader.id}
+              initial={{ opacity: 0, y: 25 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{
+                duration: 0.55,
+                delay: index * 0.12,
+              }}
+              className="group flex min-w-0 flex-col overflow-hidden rounded-[28px] border border-blue-100 bg-white shadow-[0_12px_40px_rgba(30,64,175,0.08)] transition-shadow duration-300 hover:shadow-[0_20px_55px_rgba(37,99,235,0.15)]"
+            >
+
+              {/* Photograph area */}
+              <div className="relative m-3 overflow-hidden rounded-[21px] bg-gradient-to-br from-[#eaf3ff] via-[#f7faff] to-[#dceaff] sm:m-4">
+
+                <div
+                  aria-hidden="true"
+                  className="absolute -right-16 -top-16 h-56 w-56 rounded-full border-[30px] border-white/40"
                 />
-              </AnimatePresence>
-            </div>
-          </div>
 
-          {/* RIGHT COLUMN: Details + Small Image */}
-          <div className="lg:w-7/12 flex flex-col justify-start py-2">
-            
-            {/* 1. Active Leader Details */}
-            <div className="relative">
-              <AnimatePresence mode="wait">
-                <motion.div 
-                  key={activeLeader.id}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.4, ease: "easeOut" }}
-                >
-                  <h3 className="text-3xl font-bold text-gray-900 mb-1">
-                    {activeLeader.name}
-                  </h3>
-                  <div className="mb-4">
-                    <p className="text-lg font-bold text-blue-600">{activeLeader.role1}</p>
-                    <p className="text-sm text-gray-500 italic mt-0.5">{activeLeader.role2}</p>
-                  </div>
-                  
-                  {/* Fixed min-height stops the small image from moving up/down */}
-                  <div className="min-h-[140px] md:min-h-[120px]">
-                    <p className="text-gray-600 leading-relaxed text-sm max-w-2xl">
-                      {activeLeader.desc}
-                    </p>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-              
-              {/* Divider Line */}
-              <div className="w-full h-px bg-gray-100 mt-6"></div>
-            </div>
+                <div
+                  aria-hidden="true"
+                  className="absolute -bottom-20 -left-20 h-64 w-64 rounded-full border-[35px] border-blue-200/30"
+                />
 
-            {/* 2. Small Image (Clickable) */}
-            {/* The small image stays locked here */}
-            <div className="flex flex-col items-start mt-8">
-              <AnimatePresence mode="wait">
-                <motion.p 
-                  key={nextLeader.id}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] mb-4"
-                >
-                  MEET {nextLeader.name.split(" ")[0]}
-                </motion.p>
-              </AnimatePresence>
-              
-              <motion.div 
-                onClick={handleSwitchLeader}
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className="group cursor-pointer relative w-[130px] h-[180px]"
-              >
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={nextLeader.id}
-                    src={nextLeader.img}
-                    alt={nextLeader.name}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="w-full h-full object-cover rounded-lg shadow-lg border border-gray-100 group-hover:border-blue-500 transition-colors"
+                <div className="relative flex h-[340px] items-end justify-center sm:h-[400px] lg:h-[440px]">
+                  <img
+                    src={leader.img}
+                    alt={leader.name}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-contain object-bottom transition-transform duration-500 group-hover:scale-[1.025]"
                   />
-                </AnimatePresence>
-                <div className="absolute inset-0 bg-blue-600/0 group-hover:bg-blue-600/5 transition-colors duration-300 rounded-lg"></div>
-              </motion.div>
-            </div>
+                </div>
 
-          </div>
+              </div>
+
+              {/* Leader information */}
+              <div className="flex flex-1 flex-col px-6 pb-7 pt-3 sm:px-8 sm:pb-9">
+
+                {/* Accent line */}
+                <div className="mb-5 h-1 w-12 rounded-full bg-gradient-to-r from-blue-700 to-sky-400" />
+
+                {/* Name */}
+                <h3 className="mb-3 text-2xl font-bold leading-tight tracking-tight text-[#102342] lg:text-[29px]">
+                  {leader.name}
+                </h3>
+
+                {/* Designations */}
+                <div className="space-y-2">
+                  <p className="text-base font-semibold leading-relaxed text-blue-700 lg:text-[17px]">
+                    {leader.role1}
+                  </p>
+
+                  <p className="text-sm font-medium leading-relaxed text-slate-500">
+                    {leader.role2}
+                  </p>
+                </div>
+
+                {/* Divider */}
+                <div className="my-6 h-px w-full bg-gradient-to-r from-blue-200 via-blue-100 to-transparent" />
+
+                {/* Existing biography */}
+                <p className="text-[15px] leading-[1.85] text-slate-600 lg:text-base">
+                  {leader.desc}
+                </p>
+
+              </div>
+
+            </motion.article>
+          ))}
+
         </div>
       </div>
     </section>
